@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Jujutsu Kaisen</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  body{
+    background: url("gojo.jpg\Jujutsu Kaisen (1).jpg") center/cover no-repeat;
+  }
+  </style>
+  
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Poppins', sans-serif;
+
+  background:
+    linear-gradient(rgba(211, 102, 102, 0.6), rgba(209, 113, 113, 0.6)),
+    url("gojo.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card{
+  background:white;
+  max-width:450px;
+  width:90%;
+  padding:25px;
+  border-radius:25px;
+  box-shadow:0 20px 40px rgba(0,0,0,.4);
+}
+
+h1{
+  text-align:center;
+  color:#2ecc71;
+}
+
+.pregunta{
+  margin:18px 0;
+}
+
+.opciones button{
+  width:100%;
+  padding:12px;
+  margin:6px 0;
+  border-radius:18px;
+  border:2px solid #2ecc71;
+  background:#eafaf1;
+  color:#145a32;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.opciones button:hover{
+  transform:scale(1.04);
+}
+
+.opciones button.activo{
+  background:#2ecc71;
+  color:white;
+  box-shadow:0 6px 15px rgba(46,204,113,.6);
+}
+
+#verResultado{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  background:linear-gradient(135deg,#2ecc71,#27ae60);
+  color:white;
+  border:none;
+  border-radius:20px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+#resultado{
+  margin-top:18px;
+  text-align:center;
+  font-size:18px;
+  font-weight:600;
+  color:#145a32;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>🍃 Test Jujutsu Kaisen 🍃</h1>
+
+<div class="pregunta">
+<p>1️⃣ ¿Cómo enfrentas los problemas?</p>
+<div class="opciones" data-p="1">
+<button data-v="1">🧠 Pensando</button>
+<button data-v="2">💖 Protegiendo</button>
+<button data-v="3">🔥 Atacando</button>
+<button data-v="4">😈 Sin piedad</button>
+</div>
+</div>
+
+<div class="pregunta">
+<p>2️⃣ ¿Qué te motiva?</p>
+<div class="opciones" data-p="2">
+<button data-v="1">📚 Conocimiento</button>
+<button data-v="2">🤝 Ayudar</button>
+<button data-v="3">⚔️ Pelear</button>
+<button data-v="4">👑 Poder</button>
+</div>
+</div>
+
+<div class="pregunta">
+<p>3️⃣ En un equipo eres…</p>
+<div class="opciones" data-p="3">
+<button data-v="1">🕶️ Estratega</button>
+<button data-v="2">🌸 Apoyo</button>
+<button data-v="3">🗡️ Atacante</button>
+<button data-v="4">👁️ Líder</button>
+</div>
+</div>
+
+<button id="verResultado">✨ Ver resultado ✨</button>
+<div id="resultado"></div>
+</div>
+
+<script>
+let respuestas = {};
+
+document.querySelectorAll(".opciones button").forEach(boton=>{
+  boton.addEventListener("click", ()=>{
+    let contenedor = boton.parentElement;
+    contenedor.querySelectorAll("button").forEach(b=>b.classList.remove("activo"));
+    boton.classList.add("activo");
+    respuestas[contenedor.dataset.p] = Number(boton.dataset.v);
+  });
+});
+
+document.getElementById("verResultado").addEventListener("click", ()=>{
+  if(Object.keys(respuestas).length < 3){
+    document.getElementById("resultado").innerText =
+      "⚠️ Responde todas las preguntas";
+    return;
+  }
+
+  let total = Object.values(respuestas).reduce((a,b)=>a+b,0);
+  let texto = "";
+
+  if(total <= 5) texto = "🕶️ Megumi Fushiguro";
+  else if(total <= 7) texto = "🌸 Nobara Kugisaki";
+  else if(total <= 9) texto = "🔥 Yuji Itadori";
+  else if(total <= 11) texto = "👁️ Satoru Gojo";
+  else texto = "😈 Sukuna";
+
+  document.getElementById("resultado").innerHTML = texto;
+});
+</script>
+
+</body>
+</html>
